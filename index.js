@@ -37,13 +37,15 @@ app.get('/api/tasks/:id', async (req, res) => {
 })
 
 app.post('/api/tasks', async (req, res) => {
-  const { title } = req.body
+  const { title, priority = 0 } = req.body
   if (!title) return res.status(400).json({ error: 'title is required' })
 
-  const [result] = await pool.query('INSERT INTO tasks (title) VALUES (?)', [title])
-  res.status(201).json({ id: result.insertId, title, done: false })
+  const [result] = await pool.query(
+    'INSERT INTO tasks (title, priority) VALUES (?, ?)',
+    [title, priority]
+  )
+  res.status(201).json({ id: result.insertId, title, done: false, priority })
 })
-
 app.put('/api/tasks/:id', async (req, res) => {
   const { done } = req.body
   await pool.query('UPDATE tasks SET done = ? WHERE id = ?', [Boolean(done), req.params.id])
