@@ -36,13 +36,7 @@ app.get('/api/tasks/:id', async (req, res) => {
   res.json({ ...task, done: Boolean(task.done) })
 })
 
-app.put('/api/tasks/:id', (req, res) => {
-  const id = Number(req.params.id)
-  const task = tasks.find(t => t.id === id)
-  if (!task) return res.status(404).json({ error: 'Task not found' })
-  task.done = true
-  res.json(task)
-})
+
 
 app.post('/api/tasks', async (req, res) => {
   const { title, priority = 0 } = req.body
