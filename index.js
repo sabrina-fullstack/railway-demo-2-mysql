@@ -29,6 +29,13 @@ app.get('/api/tasks', async (req, res) => {
   res.json(rows.map(r => ({ ...r, done: Boolean(r.done) })))
 })
 
+app.get('/api/tasks/:id', async (req, res) => {
+  const [rows] = await pool.query('SELECT * FROM tasks WHERE id = ?', [req.params.id])
+  if (rows.length === 0) return res.status(404).json({ error: 'Task not found' })
+  const task = rows[0]
+  res.json({ ...task, done: Boolean(task.done) })
+})
+
 app.post('/api/tasks', async (req, res) => {
   const { title } = req.body
   if (!title) return res.status(400).json({ error: 'title is required' })
